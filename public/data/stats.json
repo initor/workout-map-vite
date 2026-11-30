@@ -1,8 +1,8 @@
 {
   "totals": {
-    "count": 333,
-    "movingTimeSeconds": 587133,
-    "caloriesKcal": 97739,
+    "count": 397,
+    "movingTimeSeconds": 759880,
+    "caloriesKcal": 126882,
     "avgHeartRateBpm": 148
   },
   "byType": {
@@ -33,10 +33,10 @@
       }
     },
     "Ride": {
-      "count": 39,
-      "movingTimeSeconds": 210420,
-      "caloriesKcal": 31751,
-      "avgHeartRateBpm": 147,
+      "count": 51,
+      "movingTimeSeconds": 316534,
+      "caloriesKcal": 49402,
+      "avgHeartRateBpm": 149,
       "byYear": {
         "2025": {
           "count": 19,
@@ -44,9 +44,9 @@
           "caloriesKcal": 12467
         },
         "2026": {
-          "count": 20,
-          "movingTimeSeconds": 126823,
-          "caloriesKcal": 19284
+          "count": 32,
+          "movingTimeSeconds": 232937,
+          "caloriesKcal": 36935
         }
       }
     },
@@ -64,10 +64,10 @@
       }
     },
     "Workout": {
-      "count": 289,
-      "movingTimeSeconds": 368719,
-      "caloriesKcal": 65257,
-      "avgHeartRateBpm": 148,
+      "count": 341,
+      "movingTimeSeconds": 435352,
+      "caloriesKcal": 76749,
+      "avgHeartRateBpm": 147,
       "byYear": {
         "2025": {
           "count": 122,
@@ -75,9 +75,9 @@
           "caloriesKcal": 28744
         },
         "2026": {
-          "count": 167,
-          "movingTimeSeconds": 207664,
-          "caloriesKcal": 36513
+          "count": 219,
+          "movingTimeSeconds": 274297,
+          "caloriesKcal": 48005
         }
       }
     }
@@ -89,9 +89,9 @@
       "caloriesKcal": 41942
     },
     "2026": {
-      "count": 187,
-      "movingTimeSeconds": 334487,
-      "caloriesKcal": 55797
+      "count": 251,
+      "movingTimeSeconds": 507234,
+      "caloriesKcal": 84940
     }
   }
 }
