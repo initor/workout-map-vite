@@ -1,0 +1,52 @@
+# One-off recovery of the privacy zones secret (2026-11-29).
+#
+# The local data/private/privacy-zones.json was lost; the only copy is the
+# HAMMERHEAD_ZONES Actions secret that sync-rides.yml uses. This job encrypts that
+# secret to a throwaway public key whose private half exists only on Wayne's Mac
+# (1-day expiry) and uploads the ciphertext as a 1-day artifact. It never prints
+# the value (PRIVACY.md T5). Delete this branch and its run once downloaded.
+
+name: recover-zones
+
+on:
+  push:
+    branches: [wawen/recover-zones]
+
+permissions: {}
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Encrypt zones secret to the throwaway key
+        env:
+          ZONES: ${{ secrets.HAMMERHEAD_ZONES }}
+          PUBKEY: |
+            -----BEGIN PGP PUBLIC KEY BLOCK-----
+
+            mDMEawzVzxYJKwYBBAHaRw8BAQdAgcGjbAjJGkoBMhN8QaDMoYXi/YfkfHLPdvKH
+            gkgEHgC0JndvcmtvdXQtbWFwIHpvbmVzIHJlY292ZXJ5ICh0aHJvd2F3YXkpiLUE
+            ExYKAF0WIQRlb6kmvlgkeYtfL1/1/Ig1FNgr7wUCawzVzxsUgAAAAAAEAA5tYW51
+            MiwyLjUrMS4xMiwwLDMCGwMFCQABUYAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcC
+            F4AACgkQ9fyINRTYK++g8gD8C2OhKF6VEkuh8qWeIo4WHRedKMJGTY5g7g+/IDv2
+            FsAA/ixfgZ8dURdGoDJYeWbeOHiG8GkQMYkktKc3Dt9xh4kCuDgEawzVzxIKKwYB
+            BAGXVQEFAQEHQHtnQ1MpPcewuAbwRO1gvCZP42C2B3WIDxfmqI3XLo0/AwEIB4iU
+            BBgWCgA8FiEEZW+pJr5YJHmLXy9f9fyINRTYK+8FAmsM1c8bFIAAAAAABAAObWFu
+            dTIsMi41KzEuMTIsMCwzAhsMAAoJEPX8iDUU2Cvvj3YA/1Mjxqq2CDEjus9Pe0w9
+            K2g7tQSWSS4seWyGLv8ptcmSAQCvvNxTQslVR0dPPZ9GzucNx/kwDhCoYZuW47PQ
+            CEP1Ag==
+            =ITU1
+            -----END PGP PUBLIC KEY BLOCK-----
+        run: |
+          if [ -z "$ZONES" ]; then echo "::error::HAMMERHEAD_ZONES is empty"; exit 1; fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -m 700 "$GNUPGHOME"
+          printf '%s\n' "$PUBKEY" | gpg --batch --quiet --import
+          printf '%s' "$ZONES" | gpg --batch --quiet --trust-model always --armor \
+            --encrypt --recipient 656FA926BE5824798B5F2F5FF5FC883514D82BEF --output "$RUNNER_TEMP/zones.json.asc"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zones-encrypted
+          path: ${{ runner.temp }}/zones.json.asc
+          retention-days: 1
+          if-no-files-found: error
