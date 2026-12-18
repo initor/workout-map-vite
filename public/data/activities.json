@@ -724,5 +724,17 @@
     "avgHeartRate": 150,
     "maxHeartRate": 166,
     "stravaUrl": "https://www.strava.com/activities/21137671943"
+  },
+  {
+    "id": "145695.activity.29ae7d0c-fe57-4330-b41a-59ef5fbed464",
+    "name": "",
+    "type": "Ride",
+    "date": "2026-12-12",
+    "year": 2026,
+    "distanceMeters": 30068,
+    "movingTimeSeconds": 4274,
+    "elevationGainMeters": 278,
+    "avgHeartRate": 150,
+    "maxHeartRate": 167
   }
 ]
